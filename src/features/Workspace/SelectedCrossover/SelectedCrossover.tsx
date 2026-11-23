@@ -250,6 +250,7 @@ export const SelectedCrossover = memo(function SelectedCrossover() {
             </Group>
 
             <SpacerForm
+              autoFocusCount
               count={count}
               sequence={sequence}
               hint={defaultHint}
@@ -448,6 +449,7 @@ export function DisplaySelectedCrossovers({ slices }: { slices: Slice[] }) {
 }
 
 export function SpacerForm({
+  autoFocusCount = false,
   count,
   sequence,
   hint,
@@ -457,6 +459,7 @@ export function SpacerForm({
   onSequenceChange,
   onSubmit,
 }: {
+  autoFocusCount?: boolean;
   count: number | string;
   sequence: string;
   hint: string;
@@ -475,7 +478,7 @@ export function SpacerForm({
           size="sm"
           label="Spacer count"
           placeholder="Enter the spacer count here"
-          autoFocus
+          autoFocus={autoFocusCount}
           min={0}
           max={9999}
           clampBehavior="strict"

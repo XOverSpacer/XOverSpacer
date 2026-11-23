@@ -156,7 +156,7 @@ describe("SelectedCrossover", () => {
     await expect.element(editButton()).toBeEnabled();
 
     await editButton().click();
-    await countInput().click();
+    await expect.element(countInput()).toHaveFocus();
     await userEvent.keyboard("{Escape}");
     await expect.element(countInput()).not.toBeInTheDocument();
   });

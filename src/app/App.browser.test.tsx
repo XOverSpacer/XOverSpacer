@@ -10,6 +10,7 @@ import { resetEphemeralStore } from "@/stores/ephemeralStore";
 import { createProjectStore } from "@/stores/persistentProjectStore";
 
 import App from "./App";
+import { PAGE_SCROLL_ID } from "./pageScroll";
 
 afterEach(() => resetEphemeralStore());
 
@@ -31,9 +32,12 @@ test("home page loads stored project", async () => {
   await expect.element(page.getByText("home page project")).toBeVisible();
 });
 
-test("help page loads with title", async () => {
+test("help page loads at the top with its title", async () => {
   await renderUrlPath("/help");
   await expect.poll(() => document.title).toBe("Help | X-OverSpacer");
+  const countInput = page.getByLabelText("Spacer count").element();
+  expect(document.activeElement).not.toBe(countInput);
+  expect(document.getElementById(PAGE_SCROLL_ID)?.scrollTop).toBe(0);
 });
 
 test("our 404 page renders", async () => {
