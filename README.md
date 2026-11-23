@@ -7,8 +7,6 @@
 
 An application to easily insert spacers into crossovers in DNA origami. Can import designs from caDNAno and export to oxView and to a spreadsheet for synthesis.
 
-Developed for the COMP3900 project "The World's Smallest Violin: Molecular Programming for Shape-Controlled DNA Origami".
-
 ## Usage
 
 ### TODO ADD URL WHEN DEPLOYED TO GH PAGES!!!!!
@@ -52,6 +50,11 @@ The rest of our documentation lives in our [docs](docs/) folder.
 To learn more about how the web application is structured, read the internal documentation at [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 To learn how to run it and set up the developer environment, follow the instructions at [SETUP.md](docs/SETUP.md).
 To learn about our testing practices, read the information at [TESTING.md](docs/TESTING.md).
+
+## Notes
+
+This project was originally developed for the UNSW COMP3900 project titled
+_The World's Smallest Violin: Molecular Programming for Shape-Controlled DNA Origami_.
 
 ## License
 
