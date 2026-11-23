@@ -268,7 +268,10 @@ function ThreeDColumn({
         }
       />
       <Flex
-        className={"-mt-(--mantine-radius-lg) min-h-0 flex-1" + (fullScreen ? " short:mt-0" : "")}
+        className={
+          "-mt-(--three-d-view-bar-overlap) min-h-0 flex-1 [--three-d-view-bar-overlap:var(--mantine-radius-lg)]" +
+          (fullScreen ? " short:[--three-d-view-bar-overlap:0px]" : "")
+        }
       >
         <Suspense fallback={<Loader m="auto" />}>
           <ThreeDView ref={viewRef} orthographic={isOrtho} opacity={opacity} />

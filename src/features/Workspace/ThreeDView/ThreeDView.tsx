@@ -764,7 +764,7 @@ function SpacerHeatmapLegend() {
 
   return (
     <div
-      className="pointer-events-none absolute top-2 right-2 flex h-56 flex-col rounded-md border border-gray-300 bg-white/85 px-3 pt-2"
+      className="pointer-events-none absolute top-2 right-2 mt-[var(--three-d-view-bar-overlap,0px)] flex h-56 flex-col rounded-md border border-gray-300 bg-white/85 px-3 pt-2"
       aria-label="Spacer heatmap legend"
     >
       <span className="text-sm font-[450]">Spacers</span>
