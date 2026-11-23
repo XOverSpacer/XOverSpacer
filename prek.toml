@@ -1,0 +1,38 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+hooks = [{ id = "check-added-large-files", args = ["--maxkb=2000"], priority = 1 }]
+
+[[repos]]
+repo = "https://github.com/oxc-project/mirrors-oxfmt"
+rev = "v0.70.0"
+hooks = [
+  { id = "oxfmt", args = [
+    "--no-error-on-unmatched-pattern",
+  ], types_or = [
+    "javascript",
+    "jsx",
+    "ts",
+    "tsx",
+    "json",
+    "yaml",
+    "toml",
+    "markdown",
+    "css",
+  ], priority = 2 },
+]
+
+[[repos]]
+repo = "https://github.com/oxc-project/mirrors-oxlint"
+rev = "v1.81.0"
+hooks = [
+  { id = "oxlint", types_or = [
+    "javascript",
+    "jsx",
+    "ts",
+    "tsx",
+  ], pass_filenames = false, priority = 3 },
+]

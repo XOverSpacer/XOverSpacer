@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "unicorn"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react/react-in-jsx-scope": "off",
+    "react/prefer-function-component": "warn",
+    "react/no-array-index-key": "warn",
+    "react/self-closing-comp": "warn",
+    "typescript/no-misused-promises": "warn",
+    "typescript/switch-exhaustiveness-check": "warn",
+    "typescript/consistent-type-imports": "warn",
+    "typescript/prefer-nullish-coalescing": "warn",
+    "eslint/prefer-const": "warn",
+    "eslint/eqeqeq": ["error", "smart"],
+    "import/no-duplicates": "warn",
+    "import/no-cycle": "warn",
+    "eslint/no-underscore-dangle": ["warn", { "allowAfterThis": true }]
+  },
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  }
+}

@@ -1,0 +1,100 @@
+default:
+  image: node:26
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+  interruptible: true
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "deploy"
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+stages:
+  - check
+  - deploy
+
+lint:
+  stage: check
+  script:
+    - npm exec -- oxlint --format=gitlab > gitlab-oxlint-report.json
+    - npm run fmt:check
+  artifacts:
+    when: always
+    reports:
+      codequality: gitlab-oxlint-report.json
+
+build:
+  stage: check
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+
+test:
+  stage: check
+  script:
+    - npx playwright install --with-deps chromium
+    - npm run test:coverage
+  artifacts:
+    when: always
+    reports:
+      junit: .vitest/junit/output.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+  coverage: '/All files\s*\|\s*([\d\.]+)/' # statement coverage
+
+deploy-preview:
+  stage: deploy
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - npx wrangler preview --json | tee preview.out
+    # workaround for https://github.com/cloudflare/workers-sdk/issues/16028
+    - sed -n '/^{/,$p' preview.out > preview.json
+    - PREVIEW_URL=$(node -p "require('./preview.json').preview.urls[0]")
+    - echo "PREVIEW_URL=$PREVIEW_URL" > deploy.env
+  artifacts:
+    reports:
+      dotenv: deploy.env
+  environment:
+    name: preview/$CI_COMMIT_REF_SLUG
+    url: $PREVIEW_URL
+
+deploy-dev:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  interruptible: false
+  script:
+    - npx wrangler deploy --env dev
+
+e2e:
+  stage: check
+  rules:
+    - if: $CI_COMMIT_BRANCH == "deploy"
+  script:
+    - npx playwright install --with-deps chromium
+    - npm run test:e2e
+  artifacts:
+    when: always
+    paths:
+      - test-results/
+
+deploy-prod:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "deploy"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "deploy"
+  interruptible: false
+  script:
+    - npx wrangler deploy
