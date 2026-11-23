@@ -1,4 +1,4 @@
-import { Activity } from "react";
+import { Activity, useCallback, useRef } from "react";
 import { Route, Switch, useLocation, useRoute } from "wouter";
 
 import { HelpPage } from "@/pages/Help.page";
@@ -11,11 +11,25 @@ import { PAGE_SCROLL_ID } from "./pageScroll";
 
 export function Router() {
   const [location] = useLocation();
+  const [isHelp] = useRoute("/help");
   const [isWorkspace, params] = useRoute("/project/:projectId");
   const currentProjectId = useEphemeralStore(
     (state) => state.currentProject?.store.getState().projectId,
   );
   const projectId = isWorkspace ? params.projectId : currentProjectId;
+  const helpScrollTop = useRef(0);
+  const restoreHelpScroll = useCallback((element: HTMLDivElement | null) => {
+    if (!element) {
+      return;
+    }
+    if (!window.location.hash) {
+      element.scrollTop = helpScrollTop.current;
+    }
+
+    return () => {
+      helpScrollTop.current = element.scrollTop;
+    };
+  }, []);
 
   return (
     <>
@@ -28,6 +42,7 @@ export function Router() {
       {!isWorkspace && (
         <div
           key={location}
+          ref={isHelp ? restoreHelpScroll : undefined}
           id={PAGE_SCROLL_ID}
           className="min-h-0 flex-1 overflow-y-auto mask-[linear-gradient(to_bottom,transparent,black_1.25rem)]"
         >

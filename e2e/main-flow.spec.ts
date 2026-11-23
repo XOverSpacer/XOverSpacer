@@ -15,6 +15,28 @@ async function importDesign(page: Page, file = DESIGN) {
   await expect(page.getByRole("heading", { name: "3D View" })).toBeVisible();
 }
 
+test("Help restores its scroll position after switching tabs", async ({ page }) => {
+  await importDesign(page);
+  const helpTab = page.getByRole("link", { name: "Help", exact: true });
+  const scrollHost = page.locator("#page-scroll");
+  const scrollTop = () => scrollHost.evaluate((element) => element.scrollTop);
+
+  await helpTab.click();
+  await expect(page).toHaveURL(/\/help$/);
+  await scrollHost.evaluate((element) => {
+    element.scrollTop = 725;
+  });
+  await expect.poll(scrollTop).toBe(725);
+
+  for (const tab of ["Home", "Workspace"]) {
+    await page.getByRole("link", { name: tab, exact: true }).click();
+    await expect(page).not.toHaveURL(/\/help$/);
+    await helpTab.click();
+    await expect(page).toHaveURL(/\/help$/);
+    await expect.poll(scrollTop).toBe(725);
+  }
+});
+
 // assigns m13mp18 from starting point 0 to match the examples
 async function assignSequence(page: Page) {
   await page.getByRole("button", { name: "Sequence" }).click();
