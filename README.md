@@ -52,3 +52,9 @@ The rest of our documentation lives in our [docs](docs/) folder.
 To learn more about how the web application is structured, read the internal documentation at [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 To learn how to run it and set up the developer environment, follow the instructions at [SETUP.md](docs/SETUP.md).
 To learn about our testing practices, read the information at [TESTING.md](docs/TESTING.md).
+
+## License
+
+This project is currently **not open-source**. All rights are reserved. See [LICENSE](LICENSE).
+
+This may be subject to change in the future.
