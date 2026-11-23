@@ -7,7 +7,6 @@ import {
   Switch,
   Text,
   TextInput,
-  Title,
   UnstyledButton,
 } from "@mantine/core";
 import { Search } from "lucide-react";
@@ -31,7 +30,15 @@ export const ColourScaleOptionsModal = ({ opened, onClose }: ColourScaleOptionsM
   <Modal
     opened={opened}
     onClose={onClose}
-    title={<Title order={2}>Heat map colours</Title>}
+    title="Heat map colours"
+    styles={{
+      title: {
+        fontFamily: "var(--mantine-font-family-headings)",
+        fontSize: "var(--mantine-h2-font-size)",
+        fontWeight: "var(--mantine-h2-font-weight)",
+        lineHeight: "var(--mantine-h2-line-height)",
+      },
+    }}
     size="lg"
     centered
     withCloseButton

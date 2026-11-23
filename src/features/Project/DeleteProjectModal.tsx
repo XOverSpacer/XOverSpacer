@@ -29,11 +29,11 @@ export function DeleteProjectModal({
       onClose={onCancel}
       onExitTransitionEnd={onClosed}
       title={
-        <Text fw={700} size="lg">
+        <Text component="span" fw={700} size="lg">
           Delete &thinsp;
-          <pre className="inline wrap-anywhere whitespace-pre-wrap">
+          <span className="font-mono wrap-anywhere whitespace-pre-wrap">
             {projectName || "Unnamed Project"}
-          </pre>
+          </span>
           &thinsp;?
         </Text>
       }
