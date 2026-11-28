@@ -95,3 +95,27 @@ jobs:
           name: playwright-test-results
           path: test-results/
           overwrite: true
+
+  publish:
+    name: Deploy to GH Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/deploy' && github.repository == 'XOverSpacer/XOverSpacer'
+    needs: [lint, build, test, e2e]
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: deploy-prod
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: SPA 404 Workaround
+        run: cp dist/index.html dist/404.html
+      - name: Push to pages repo
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
+          external_repository: XOverSpacer/xoverspacer.github.io
+          publish_branch: gh-pages
+          publish_dir: ./dist
