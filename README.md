@@ -7,21 +7,23 @@
 
 An application to easily insert spacers into crossovers in DNA origami. Can import designs from caDNAno and export to oxView and to a spreadsheet for synthesis.
 
-## Usage
+## Quick Start
 
-### TODO ADD URL WHEN DEPLOYED TO GH PAGES!!!!!
+A ready-to-use version of the application exists at https://xoverspacer.github.io. It runs entirely client-side in the browser.
 
-If you would like to run it locally, we recommend installing Docker and running the following command:
+After opening the application, you'll want to visualise DNA origami in it. You can start by importing some of the example JSON files in [/examples](/examples), such as the [simple square](/examples/Square-4helix-Simple.json) or the [simple honeycomb](/examples/Honeycomb-6helix-Simple.json).
+
+The [`Help`](https://xoverspacer.github.io/help) tab contains more information on how to use the application, including video walkthroughs.
+
+## Advanced Usage
+
+If you would like to run the application locally, we recommend installing Docker and running the following command:
 
 `docker compose up --build`
 
 Afterwards, you can visit the website at http://localhost:8080.
 
 Further instructions, such as how to build the application from source, can be found at [SETUP.md](/docs/SETUP.md).
-
-After opening the application, you'll want to visualise DNA origami in it. You can start by importing some of the example JSON files in [/examples](/examples), such as the [simple square](/examples/Square-4helix-Simple.json) or the [simple honeycomb](/examples/Honeycomb-6helix-Simple.json).
-
-A help page to help end users use the application can be found in the "help" section of the website.
 
 ## Testing
 
