@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
 import { HELP, type HelpSectionId } from "./sectionIds";
+import { About } from "./sections/About";
 import { AssigningSequence } from "./sections/AssigningSequence";
 import { EditingSpacers } from "./sections/EditingSpacers";
 import { ExportingFiles } from "./sections/ExportingFiles";
@@ -36,4 +37,5 @@ export const HELP_SECTIONS: HelpSection[] = [
   { id: HELP.shortcuts, title: "Shortcuts", Component: Shortcuts },
   { id: HELP.troubleshooting, title: "Troubleshooting", Component: Troubleshooting },
   { id: HELP.examples, title: "Worked examples (videos)", Component: WorkedExamples },
+  { id: HELP.about, title: "About", Component: About },
 ];

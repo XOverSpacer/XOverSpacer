@@ -44,7 +44,11 @@ jobs:
       - *checkout
       - *node-with-cache
       - run: npm ci
-      - run: npm run build
+      - run: |
+          timestamp=$(date -u +%Y%m%d%H%M%S)
+          commit=$(git rev-parse --short HEAD)
+          export VITE_APP_VERSION="${timestamp}.0.0-g${commit}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          npm run build
       - uses: actions/upload-artifact@v6
         with:
           name: dist

@@ -12,6 +12,7 @@ export const HELP = {
   shortcuts: "shortcuts",
   troubleshooting: "troubleshooting",
   examples: "examples",
+  about: "about",
 
   // subheadings
   example_sq: "example-square",
