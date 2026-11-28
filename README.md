@@ -34,13 +34,13 @@ To learn more about about testing practices, read the information at [TESTING.md
 
 If you want to deploy the application yourself, for example to tweak the URL, to use after making adjustments, or because our deployment no longer works, follow these steps to deploy yourself.
 
-We recommend deploying with Cloudflare since its free and easy to use.
+We recommend deploying to Cloudflare Workers since it's free and easy to use.
 
-1. Create a Cloudflare account
-2. Run `npx wrangler deploy`
-3. Login to your Cloudflare account
+1. Create a Cloudflare account.
+2. Run `npm ci` and `npm run build`.
+3. Run `npx wrangler deploy` and sign in when prompted.
 
-After deployment, open the URL reported by Wrangler, such as `https://x-overspacer.<your-subdomain>.workers.dev`.
+After deployment, open the URL reported by Wrangler, such as `https://xoverspacer.<your-subdomain>.workers.dev`.
 
 If you want to deploy with another provider, run `npm run build` and upload the static dist folder.
 

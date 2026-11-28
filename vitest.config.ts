@@ -7,11 +7,17 @@ export default defineConfig({
   test: {
     // mocks never leak into others
     restoreMocks: true,
-    reporters: process.env.CI ? ["default", "junit"] : ["default"],
+    reporters: [
+      "default",
+      ...(process.env.CI ? (["junit"] as const) : []),
+      ...(process.env.GITHUB_ACTIONS === "true" ? (["github-actions"] as const) : []),
+    ],
+    outputFile: { junit: ".vitest/junit/output.xml" },
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
       reporter: ["text", "cobertura", "html"],
+      reportOnFailure: true,
       reportsDirectory: "./coverage",
     },
     projects: [

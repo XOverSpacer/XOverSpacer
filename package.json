@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "lint:gitlab": "oxlint --format=gitlab > gitlab-oxlint-report.json",
     "preview": "vite preview",
     "theme": "tailwind-preset-mantine src/app/mantine-theme.ts -o src/app/mantine-theme.css",
     "fmt": "npm run theme && oxfmt",

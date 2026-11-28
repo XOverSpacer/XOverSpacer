@@ -28,9 +28,6 @@ dist-ssr
 .vitest/
 /coverage/
 
-# CI
-gitlab-oxlint-report.json
-
 # Secrets
 .env
 

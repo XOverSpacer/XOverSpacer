@@ -20,7 +20,7 @@ export function Router() {
   const helpScrollTop = useRef(0);
   const restoreHelpScroll = useCallback((element: HTMLDivElement | null) => {
     if (!element) {
-      return;
+      return undefined;
     }
     if (!window.location.hash) {
       element.scrollTop = helpScrollTop.current;
