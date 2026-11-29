@@ -9,11 +9,13 @@ An application to easily insert spacers into crossovers in DNA origami. Can impo
 
 ## Quick Start
 
-A ready-to-use version of the application exists at https://xoverspacer.github.io. It runs entirely client-side in the browser.
+You can open the application by visiting https://xoverspacer.github.io.
 
 After opening the application, you'll want to visualise DNA origami in it. You can start by importing some of the example JSON files in [/examples](/examples), such as the [simple square](/examples/Square-4helix-Simple.json) or the [simple honeycomb](/examples/Honeycomb-6helix-Simple.json).
 
 The [`Help`](https://xoverspacer.github.io/help) tab contains more information on how to use the application, including video walkthroughs.
+
+Note that this is a client-side browser application. Data is not saved to a server. As such, we strongly recommend making frequent manual backups of any important work.
 
 ## Advanced Usage
 
